@@ -1,0 +1,14 @@
+{
+  "object": "case",
+  "object_id": "OQ-DOC-002",
+  "object_version": "<версия>",
+  "object_sha256": "<SHA-256 утверждаемого файла; нулевой/пустой не принимается>",
+  "role": "Владелец процесса",
+  "signer_name": "<ФИО>",
+  "signature_meaning": "утвердил",
+  "signed_at": "<ДД.ММ.ГГГГ ЧЧ:ММ>",
+  "signature_method": "handwritten-print",
+  "sheet_ref": "<обозначение, версия, Стр. X из Y>",
+  "entered_by": "<учётная запись ОС>",
+  "note": "Учебный пример структуры."
+}

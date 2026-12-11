@@ -1,0 +1,13 @@
+{
+  "object": "case",
+  "object_id": "OQ-DOC-002",
+  "object_version": "1.0",
+  "object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "role": "Владелец процесса",
+  "signature_meaning": "утвердил",
+  "signed_at": "01.01.2030 10:00",
+  "signature_method": "handwritten-print",
+  "sheet_ref": "Лист утверждения, v1, Стр. 1 из 1",
+  "entered_by": "synthetic",
+  "note": "синтетика"
+}

@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "VanessaAutomation": {
+      "type": "http",
+      "url": "http://localhost:9874/mcp"
+    }
+  }
+}

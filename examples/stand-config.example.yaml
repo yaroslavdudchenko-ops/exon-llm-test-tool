@@ -1,0 +1,54 @@
+# Пример конфига стенда. Реальные значения хранятся вне репозитория.
+stand:
+  infobase_profile: exon_dev_test          # профиль TestClient, база TEST
+  vanessa: { url: "http://localhost:9874/mcp", port: 9874 }
+  platform_warn_below: "8.3.25"            # предупреждение, не стоп
+  evidence_root: "<путь на ПК владельца>"  # локальная папка комплектов прогонов (Q-01)
+  backup_root: "<место резервной копии>"   # задаёт владелец (Q-01)
+  loopback_only: true                      # TOOL-CON-06
+  clock_skew_warn_sec: 60                  # TOOL-CON-07 [ДОПУЩЕНИЕ]
+  timeouts_sec: { connect: 5, read: 30, action: 60, event: 60 }   # TOOL-ERR-02
+  # Снимки экрана делает Vanessa и складывает в свою папку; инструмент их только копирует (0.4.1, 05 §5.11)
+  vanessa_screenshots_dir: "<путь к папке снимков Vanessa>"   # [ПРОВЕРИТЬ НА СТЕНДЕ: путь во встроенной оболочке]
+  snapshot_wait_sec: 10                    # ожидание появления файла после шага [ДОПУЩЕНИЕ; задержка — ПРОВЕРИТЬ НА СТЕНДЕ]
+  snapshot_poll_sec: 0.5                   # шаг опроса папки
+  snapshot_extensions: [".png"]            # [ПРОВЕРИТЬ НА СТЕНДЕ: формат файлов Vanessa]
+  secrets_file: "<путь вне папки проекта>" # Q-02; значения секретов только там
+  mcp_tools_allow:                         # белый список (TOOL-SEC-05), сверен с docs/AI/index.md
+    - get_environment_data
+    - get_vanessa_automation_state
+    - get_va_settings
+    - get_extension_list
+    - manage_test_client
+    - manage_test_client_profiles
+    - close_test_client
+    - manage_command_interface           # навигация по формам
+    - find_form_elements
+    - get_form_analysis
+    - get_form_element_data
+    - get_table_data
+    - get_active_window_data
+    - get_active_form_element
+    - get_form_element_steps
+    - execute_form_actions
+    - manage_form_elements
+    - get_window_list_testclient
+    - window_management
+    - get_window_list_os
+    - activate_process_os
+    - get_window_screenshot_os
+    - open_feature_file
+    - check_syntax
+    - execute_feature_step
+    - run_scenario
+    - get_test_results
+    - stop_scenario
+    - get_event_log_test_client
+    - get_event_log_manager
+    - save_table_document_to_file
+    # ввод с клавиатуры — только через модуль защиты ввода:
+    - input_text_to_active_field
+    - manage_uiautomation
+    - manage_clipboard
+roles: [initiator, controller, expert, approver, executor]  # по кейсу
+retention: null   # срок хранения — вопрос к ООК (07, OPEN-02), в конфиге не задаётся

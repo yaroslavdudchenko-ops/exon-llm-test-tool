@@ -1,0 +1,8 @@
+# Continue (VS Code) — по документации Vanessa Automation (docs/AI/index.md).
+name: Vanessa Automation MCP
+version: 0.0.1
+schema: v1
+mcpServers:
+  - name: VanessaAutomation
+    type: streamable-http
+    url: http://localhost:9874/mcp

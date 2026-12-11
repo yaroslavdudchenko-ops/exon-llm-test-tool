@@ -1,0 +1,128 @@
+{
+  "case_id": "OQ-DOC-002",
+  "case_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "element_map_ref": "element-map.example.json",
+  "element_map_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "executor": "mcp-actions",
+  "note": "Учебный пример СТРУКТУРЫ. Имена элементов в примере условные (синтетические): в реальном сценарии они берутся только из утверждённой карты элементов, построенной разведкой на стенде (find_form_elements и др.), а не из FS и не из этого примера.",
+  "segments": [
+    {
+      "actor": "initiator",
+      "testclient_profile": "DOC_initiator",
+      "steps": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "actor": "controller",
+      "testclient_profile": "DOC_controller",
+      "steps": [
+        4
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "kind": "шаг",
+      "action": {
+        "kind": "platform",
+        "tool": "manage_form_elements",
+        "op": "click_button",
+        "element_name": "<из карты: unique>",
+        "map_ref": "step1/Создать документ"
+      },
+      "assert": {
+        "source": "platform",
+        "tool": "get_active_window_data",
+        "type": "window_caption",
+        "expect": "<заголовок формы из кейса>"
+      },
+      "evidence": "after"
+    },
+    {
+      "n": 2,
+      "kind": "шаг",
+      "action": {
+        "kind": "platform",
+        "tool": "execute_form_actions",
+        "op": "input_text",
+        "element_name": "<из карты: unique>",
+        "value": "AI-TEST-DOC-002",
+        "map_ref": "step2/Наименование"
+      },
+      "commit": {
+        "op": "simulate_tab",
+        "note": "input_text не фиксирует значение (VA); для ячейки таблицы вместо этого — end_edit_row с table_name"
+      },
+      "assert": {
+        "source": "platform",
+        "tool": "get_form_element_data",
+        "element_name": "<из карты: unique>",
+        "expect": "AI-TEST-DOC-002"
+      },
+      "evidence": "none"
+    },
+    {
+      "n": 3,
+      "kind": "шаг",
+      "secret": true,
+      "secret_key": "pin.initiator",
+      "action": {
+        "kind": "platform",
+        "tool": "execute_form_actions",
+        "op": "input_text",
+        "element_name": "<из карты: unique>",
+        "value": "***",
+        "map_ref": "step3/ПИН"
+      },
+      "commit": {
+        "op": "simulate_tab"
+      },
+      "assert": {
+        "source": "platform",
+        "tool": "get_form_element_data",
+        "element_name": "<из карты: unique>",
+        "expect": "<текст статуса из кейса>"
+      },
+      "evidence": "none"
+    },
+    {
+      "n": 4,
+      "kind": "шаг",
+      "action": {
+        "kind": "platform",
+        "tool": "manage_form_elements",
+        "op": "click_button",
+        "element_name": "<из карты: unique>",
+        "map_ref": "step4/Проверить"
+      },
+      "assert": {
+        "source": "visual",
+        "expect": "статус документа изменён, что видно на скриншоте"
+      },
+      "verdict_rule": "HUMAN-REVIEW: инструмент вердикта не выносит, решение — владелец (review.json)",
+      "evidence": "after"
+    },
+    {
+      "n": 5,
+      "kind": "шаг",
+      "action": {
+        "kind": "type_text",
+        "target": "диалог выбора файла (окно вне клиента тестирования)",
+        "text_ref": "test_data.file_path"
+      },
+      "guard": "перед вводом: окно на переднем плане и это окно 1С/диалог 1С; ввод пишется в log/input.jsonl",
+      "assert": {
+        "source": "visual",
+        "expect": "путь отображён в поле"
+      },
+      "evidence": "after",
+      "stop": "пример шага запасного канала; в боевом сценарии допускается только если шаг есть в утверждённом кейсе"
+    }
+  ],
+  "plan_id": "P-1",
+  "ra_id": "R-1"
+}

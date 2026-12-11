@@ -1,0 +1,34 @@
+# Секреты
+secrets*.yaml
+secrets*.yml
+secrets*.json
+.env
+.env.*
+*.key
+*.pem
+exon-secrets/
+
+# Папки прогонов и доказательства
+runs/
+evidence/
+exon-evidence/
+exon-backup/
+**/screens/
+screens/
+*.png
+*.jpg
+*.jpeg
+*.bmp
+audit.jsonl
+steps.jsonl
+input.jsonl
+
+# Служебное Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Синтетические тестовые фикстуры снимков хранятся в репозитории
+!tests/fixtures/**/*.png

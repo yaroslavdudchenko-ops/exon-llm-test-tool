@@ -1,0 +1,28 @@
+{
+  "run_id": "20261210-120000_OQ-DOC-002",
+  "case_id": "OQ-DOC-002",
+  "case_sha256": "<SHA-256 кейса>",
+  "scenario_sha256": "<SHA-256 сценария>",
+  "element_map_sha256": "<SHA-256 карты элементов>",
+  "stand": { "testclient_profile": "DOC_initiator", "infobase_is_test": true },
+  "versions": {
+    "platform_1c": "[заполняет инструмент из get_environment_data]",
+    "configuration": "[заполняет инструмент; версия ПО — см. 07, DEF-02]",
+    "vanessa_automation": "1.2.043.54",
+    "mcp": "[из get_environment_data]",
+    "tool": "exon-test 0.1",
+    "agent_model": "Qwen [версия из конфига среды, см. 07 OPEN-08]"
+  },
+  "os_user": "[заполняет инструмент]",
+  "started_at": "2026-12-10T12:00:00+03:00",
+  "finished_at": "2026-12-10T12:07:31+03:00",
+  "rerun_of": null,
+  "deviation_ref": null,
+  "verdict_calculated": "Ожидает решения человека",
+  "steps_total": 5,
+  "steps_passed": 3,
+  "steps_human_review": 2,
+  "attempts_per_step": 1,
+  "final_conclusion": null,
+  "note": "Учебный пример структуры run.json. Реальный файл генерирует инструмент; значения секретов в нём отсутствуют. Итоговое заключение вносит владелец в review.json; автоповторов шагов нет."
+}

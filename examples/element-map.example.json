@@ -1,0 +1,35 @@
+{
+  "case_id": "OQ-DOC-002",
+  "case_sha256": "<SHA-256 кейса>",
+  "source": "stand",
+  "versions": { "platform_1c": "<из стенда>", "configuration": "<из стенда>", "vanessa_automation": "<из стенда>", "mcp": "<из стенда>" },
+  "created_at": "<ДД.ММ.ГГГГ ЧЧ:ММ, Europe/Moscow>",
+  "tool": "exon-test <версия>",
+  "note": "Учебный пример СТРУКТУРЫ (все значения — условные). Реальную карту строит `exon-test recon` на стенде; имена элементов в FS отсутствуют и не выдумываются.",
+  "entries": [
+    {
+      "step": 1,
+      "token": "Создать документ",
+      "status": "unique",
+      "candidates": [ { "name": "<имя из find_form_elements>", "title": "Создать документ", "type": "<тип>", "visible": true, "effective_visible": true, "enabled": true, "table_name": null, "form": "<заголовок формы>" } ],
+      "decision": null
+    },
+    {
+      "step": 2,
+      "token": "Наименование",
+      "status": "ambiguous",
+      "candidates": [
+        { "name": "<имя 1>", "title": "Наименование", "type": "<тип>", "visible": true, "effective_visible": true, "enabled": true, "table_name": null, "form": "<форма>" },
+        { "name": "<имя 2>", "title": "Наименование", "type": "<тип>", "visible": true, "effective_visible": false, "enabled": true, "table_name": "<таблица>", "form": "<форма>" }
+      ],
+      "decision": { "kind": "choose", "name": "<выбор владельца>", "by": "<ФИО>", "at": "<дата и время>" }
+    },
+    {
+      "step": 3,
+      "token": "<текст, которого нет на форме>",
+      "status": "not_found",
+      "candidates": [],
+      "decision": { "kind": "return-to-author", "by": "<ФИО>", "at": "<дата и время>" }
+    }
+  ]
+}

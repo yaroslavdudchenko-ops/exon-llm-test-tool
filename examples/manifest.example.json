@@ -1,0 +1,78 @@
+{
+  "manifest_format": "pilot-md-v2",
+  "run_id": "<YYYYMMDD-HHMMSS>_<case_id>",
+  "case_id": "OQ-DOC-002",
+  "purpose": "tool-qualification",
+  "gmp_evidence": false,
+  "snapshot_source": {
+    "kind": "vanessa-folder",
+    "vanessa_dir": "<путь к папке снимков Vanessa из stand-config>"
+  },
+  "protocol_md": {
+    "path": "protocol.md",
+    "sha256": "<SHA-256 файла protocol.md>"
+  },
+  "screenshots": [
+    {
+      "step": 1,
+      "path": "screens/step01_<исходное имя>",
+      "sha256": "<SHA-256 копии>",
+      "source_sha256": "<SHA-256 исходного файла Vanessa>",
+      "original_name": "<исходное имя файла Vanessa>",
+      "original_path": "<полный путь исходного файла в папке Vanessa>",
+      "original_mtime": "<ГГГГ-ММ-ДДTЧЧ:ММ:СС+03:00>",
+      "copied_at": "<ГГГГ-ММ-ДДTЧЧ:ММ:СС+03:00>",
+      "match": "new"
+    },
+    {
+      "step": 2,
+      "path": "screens/step02_<исходное имя>",
+      "sha256": "<SHA-256 копии>",
+      "source_sha256": "<SHA-256 исходного файла Vanessa>",
+      "original_name": "<исходное имя файла Vanessa>",
+      "original_path": "<полный путь исходного файла в папке Vanessa>",
+      "original_mtime": "<ГГГГ-ММ-ДДTЧЧ:ММ:СС+03:00>",
+      "copied_at": "<ГГГГ-ММ-ДДTЧЧ:ММ:СС+03:00>",
+      "match": "new"
+    },
+    {
+      "step": 2,
+      "path": "screens/step02_<исходное имя>",
+      "sha256": "<SHA-256 копии>",
+      "source_sha256": "<SHA-256 исходного файла Vanessa>",
+      "original_name": "<исходное имя файла Vanessa>",
+      "original_path": "<полный путь исходного файла в папке Vanessa>",
+      "original_mtime": "<ГГГГ-ММ-ДДTЧЧ:ММ:СС+03:00>",
+      "copied_at": "<ГГГГ-ММ-ДДTЧЧ:ММ:СС+03:00>",
+      "match": "new"
+    },
+    {
+      "step": 5,
+      "path": "screens/step05_<исходное имя>",
+      "sha256": "<SHA-256 копии>",
+      "source_sha256": "<SHA-256 исходного файла Vanessa>",
+      "original_name": "<исходное имя файла Vanessa>",
+      "original_path": "<полный путь исходного файла в папке Vanessa>",
+      "original_mtime": "<ГГГГ-ММ-ДДTЧЧ:ММ:СС+03:00>",
+      "copied_at": "<ГГГГ-ММ-ДДTЧЧ:ММ:СС+03:00>",
+      "match": "changed"
+    }
+  ],
+  "steps_total": 5,
+  "steps_without_screenshot": [
+    {
+      "step": 3,
+      "reason": "новых снимков Vanessa после шага нет",
+      "snapshot_required": false,
+      "status": "INFO"
+    },
+    {
+      "step": 4,
+      "reason": "новых снимков Vanessa после шага нет",
+      "snapshot_required": true,
+      "status": "HUMAN-REVIEW"
+    }
+  ],
+  "deviation_drafts": [],
+  "note": "Учебный пример СТРУКТУРЫ manifest.json пилота MD (значения условные). Снимки делает Vanessa; инструмент их копирует. Реальный файл создаёт инструмент."
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "approval.json (05 §5.5)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "object",
+    "object_id",
+    "object_version",
+    "object_sha256",
+    "role",
+    "signer_name",
+    "signature_meaning",
+    "signed_at",
+    "signature_method",
+    "sheet_ref",
+    "entered_by"
+  ],
+  "properties": {
+    "object": {
+      "enum": [
+        "case",
+        "element-map",
+        "exec-case",
+        "run-protocol"
+      ]
+    },
+    "object_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "object_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "object_sha256": {
+      "type": "string",
+      "pattern": "^(?!0{64}$)[0-9a-f]{64}$",
+      "description": "SHA-256, 64 hex; нулевой хеш не принимается"
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signer_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature_meaning": {
+      "type": "string",
+      "minLength": 1,
+      "description": "автор / проверил / утвердил / принял (05 §5.5); список уточняется по СТП [ПРОВЕРИТЬ]"
+    },
+    "signed_at": {
+      "type": "string",
+      "pattern": "^\\d{2}\\.\\d{2}\\.\\d{4} \\d{2}:\\d{2}$"
+    },
+    "signature_method": {
+      "enum": [
+        "handwritten-print",
+        "electronic"
+      ]
+    },
+    "sheet_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entered_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

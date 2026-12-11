@@ -1,0 +1,77 @@
+{
+  "manifest_format": "pilot-md-v2",
+  "run_id": "RUN-SYN-0001",
+  "case_id": "OQ-DOC-002",
+  "purpose": "tool-qualification",
+  "gmp_evidence": false,
+  "snapshot_source": {
+    "kind": "vanessa-folder",
+    "vanessa_dir": "C:/vanessa-screens-syn"
+  },
+  "protocol_md": {
+    "path": "protocol.md",
+    "sha256": "1ad0d35f4a1163f69eea6f2be2fb8ab4624ade8bfb2973f7d3e7bbdf21fd96b9"
+  },
+  "screenshots": [
+    {
+      "step": 1,
+      "path": "screens/step01_01_s1.png",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "source_sha256": "9f2460b56367bc4e5050aec0c5fb6c516f06dc5e924e14a89d52d47ee2911b80",
+      "original_name": "s1.png",
+      "original_path": "C:/vanessa-screens-syn/s1.png",
+      "original_mtime": "2026-12-11T11:25:18+03:00",
+      "copied_at": "2026-12-11T11:25:18+03:00",
+      "match": "new"
+    },
+    {
+      "step": 2,
+      "path": "screens/step02_01_s2a.png",
+      "sha256": "7fe6ba860bf8dbee9fe675db1b7b4995a3a43310f9ad804fcb9c1124744fecdb",
+      "source_sha256": "7fe6ba860bf8dbee9fe675db1b7b4995a3a43310f9ad804fcb9c1124744fecdb",
+      "original_name": "s2a.png",
+      "original_path": "C:/vanessa-screens-syn/s2a.png",
+      "original_mtime": "2026-12-11T11:25:18+03:00",
+      "copied_at": "2026-12-11T11:25:18+03:00",
+      "match": "new"
+    },
+    {
+      "step": 2,
+      "path": "screens/step02_02_s2b.png",
+      "sha256": "e3b943721b17dcf6d429d26fbfba0256a65799097f3c6e623108a8b45a2964be",
+      "source_sha256": "e3b943721b17dcf6d429d26fbfba0256a65799097f3c6e623108a8b45a2964be",
+      "original_name": "s2b.png",
+      "original_path": "C:/vanessa-screens-syn/s2b.png",
+      "original_mtime": "2026-12-11T11:25:18+03:00",
+      "copied_at": "2026-12-11T11:25:18+03:00",
+      "match": "new"
+    },
+    {
+      "step": 5,
+      "path": "screens/step05_01_s1.png",
+      "sha256": "558ce5045aadd9a747ff924c1af15cdc7dbaa78c6b05e7052607f95eb791f02b",
+      "source_sha256": "558ce5045aadd9a747ff924c1af15cdc7dbaa78c6b05e7052607f95eb791f02b",
+      "original_name": "s1.png",
+      "original_path": "C:/vanessa-screens-syn/s1.png",
+      "original_mtime": "2026-12-11T11:25:23+03:00",
+      "copied_at": "2026-12-11T11:25:18+03:00",
+      "match": "changed"
+    }
+  ],
+  "steps_total": 5,
+  "steps_without_screenshot": [
+    {
+      "step": 3,
+      "reason": "новых снимков Vanessa после шага нет",
+      "snapshot_required": false,
+      "status": "INFO"
+    },
+    {
+      "step": 4,
+      "reason": "новых снимков Vanessa после шага нет",
+      "snapshot_required": true,
+      "status": "HUMAN-REVIEW"
+    }
+  ],
+  "deviation_drafts": []
+}

@@ -1,0 +1,67 @@
+{
+  "mcpServers": {
+    "VanessaAutomation": {
+      "httpUrl": "http://localhost:9874/mcp",
+      "timeout": 120000,
+      "trust": false,
+      "includeTools": [
+        "get_environment_data",
+        "get_vanessa_automation_state",
+        "get_va_settings",
+        "get_extension_list",
+        "manage_test_client",
+        "manage_test_client_profiles",
+        "close_test_client",
+        "manage_command_interface",
+        "find_form_elements",
+        "get_form_analysis",
+        "get_form_element_data",
+        "get_table_data",
+        "get_active_window_data",
+        "get_active_form_element",
+        "get_form_element_steps",
+        "execute_form_actions",
+        "manage_form_elements",
+        "get_window_list_testclient",
+        "window_management",
+        "get_window_list_os",
+        "activate_process_os",
+        "get_window_screenshot_os",
+        "open_feature_file",
+        "check_syntax",
+        "execute_feature_step",
+        "run_scenario",
+        "get_test_results",
+        "stop_scenario",
+        "get_event_log_test_client",
+        "get_event_log_manager",
+        "save_table_document_to_file",
+        "input_text_to_active_field",
+        "manage_uiautomation",
+        "manage_clipboard"
+      ]
+    }
+  },
+  "tools": {
+    "approvalMode": "default"
+  },
+  "security": {
+    "disableYoloMode": true,
+    "folderTrust": {
+      "enabled": true
+    }
+  },
+  "permissions": {
+    "deny": [
+      "Read(C:/exon-secrets/**)",
+      "Read(**/secrets*.yaml)"
+    ],
+    "ask": [
+      "Bash",
+      "Edit"
+    ],
+    "allow": [
+      "Read(./**)"
+    ]
+  }
+}

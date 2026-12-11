@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "VanessaAutomation": {
+      "type": "streamable-http",
+      "url": "http://localhost:9874/mcp",
+      "alwaysAllow": []
+    }
+  }
+}

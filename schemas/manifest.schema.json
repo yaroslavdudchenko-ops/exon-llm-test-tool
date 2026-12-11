@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "manifest.json пилота MD (05 §5.10), версия проекта 0.4.1: снимки собираются из папки Vanessa",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_format",
+    "run_id",
+    "case_id",
+    "purpose",
+    "gmp_evidence",
+    "protocol_md",
+    "screenshots",
+    "steps_total",
+    "snapshot_source"
+  ],
+  "properties": {
+    "manifest_format": {
+      "const": "pilot-md-v2"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "const": "tool-qualification"
+    },
+    "gmp_evidence": {
+      "const": false
+    },
+    "snapshot_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "vanessa_dir"
+      ],
+      "properties": {
+        "kind": {
+          "const": "vanessa-folder",
+          "description": "Снимки делает Vanessa; инструмент только копирует"
+        },
+        "vanessa_dir": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Папка снимков Vanessa из stand-config (vanessa_screenshots_dir)"
+        }
+      }
+    },
+    "protocol_md": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^protocol\\.md$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^(?!0{64}$)[0-9a-f]{64}$",
+          "description": "SHA-256, 64 hex; нулевой хеш не принимается"
+        }
+      }
+    },
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step",
+          "path",
+          "sha256",
+          "original_name",
+          "original_path",
+          "original_mtime",
+          "copied_at",
+          "source_sha256"
+        ],
+        "properties": {
+          "step": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Номер шага кейса (step id)"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^screens/.+\\.(png|jpg|jpeg|bmp)$",
+            "description": "Копия в папке прогона; формат уточняется на стенде"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^(?!0{64}$)[0-9a-f]{64}$",
+            "description": "SHA-256 копии в папке прогона"
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^(?!0{64}$)[0-9a-f]{64}$",
+            "description": "SHA-256 исходного файла Vanessa в момент копирования; должен совпасть с sha256"
+          },
+          "original_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "original_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "original_mtime": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?\\+03:00$",
+            "description": "ISO 8601, Europe/Moscow"
+          },
+          "copied_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?\\+03:00$",
+            "description": "ISO 8601, Europe/Moscow"
+          },
+          "match": {
+            "enum": [
+              "new",
+              "changed"
+            ],
+            "description": "new — файла не было в базовом списке; changed — имя было, но изменились mtime/размер/хеш (перезапись)"
+          }
+        }
+      }
+    },
+    "steps_total": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "steps_without_screenshot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step",
+          "reason"
+        ],
+        "properties": {
+          "step": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "snapshot_required": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "HUMAN-REVIEW",
+              "NOT_RUN",
+              "INFO"
+            ],
+            "description": "HUMAN-REVIEW — снимок был обязателен, но новых файлов нет"
+          }
+        }
+      }
+    },
+    "unassigned_snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "original_name",
+          "reason"
+        ],
+        "properties": {
+          "original_name": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Файлы, появившиеся вне шага (например, после финиша); к шагам не привязываются"
+    },
+    "deviation_drafts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^DEV-DRAFT-\\d{3,}$"
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

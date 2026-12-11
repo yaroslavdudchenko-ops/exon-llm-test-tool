@@ -1,0 +1,30 @@
+{
+  "run_id": "RUN-SYN-0001",
+  "case_id": "OQ-DOC-002",
+  "plan_id": "P-1",
+  "ra_id": "R-1",
+  "fs_refs": [
+    "FS-1"
+  ],
+  "case_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "scenario_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "element_map_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "versions": {
+    "platform_1c": "8.3.25",
+    "configuration": "syn",
+    "vanessa_automation": "1.2.043.54",
+    "mcp": "syn",
+    "tool": "exon-test 0.0.0",
+    "tool_commit": "abcdef1",
+    "tool_dist_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "model": "syn"
+  },
+  "stand": {
+    "profile": "syn",
+    "is_test_base": true
+  },
+  "os_user": "syn",
+  "started_at": "01.01.2030 10:00",
+  "attempt": 1,
+  "status": "finished"
+}

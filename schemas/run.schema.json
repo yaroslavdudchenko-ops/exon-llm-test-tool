@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "run.json (05 §5.2)",
+  "type": "object",
+  "required": [
+    "run_id",
+    "case_id",
+    "plan_id",
+    "ra_id",
+    "case_sha256",
+    "scenario_sha256",
+    "element_map_sha256",
+    "versions",
+    "stand",
+    "os_user",
+    "started_at",
+    "attempt"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "ra_id": {
+      "type": "string"
+    },
+    "fs_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "case_sha256": {
+      "type": "string",
+      "pattern": "^(?!0{64}$)[0-9a-f]{64}$",
+      "description": "SHA-256, 64 hex; нулевой хеш не принимается"
+    },
+    "scenario_sha256": {
+      "type": "string",
+      "pattern": "^(?!0{64}$)[0-9a-f]{64}$",
+      "description": "SHA-256, 64 hex; нулевой хеш не принимается"
+    },
+    "element_map_sha256": {
+      "type": "string",
+      "pattern": "^(?!0{64}$)[0-9a-f]{64}$",
+      "description": "SHA-256, 64 hex; нулевой хеш не принимается"
+    },
+    "versions": {
+      "type": "object",
+      "required": [
+        "platform_1c",
+        "configuration",
+        "vanessa_automation",
+        "mcp",
+        "tool",
+        "tool_commit",
+        "tool_dist_sha256",
+        "model"
+      ],
+      "properties": {
+        "tool_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "tool_dist_sha256": {
+          "type": "string",
+          "pattern": "^(?!0{64}$)[0-9a-f]{64}$",
+          "description": "SHA-256, 64 hex; нулевой хеш не принимается"
+        }
+      }
+    },
+    "stand": {
+      "type": "object",
+      "required": [
+        "profile",
+        "is_test_base"
+      ],
+      "properties": {
+        "is_test_base": {
+          "const": true
+        }
+      }
+    },
+    "os_user": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "finished_at": {
+      "type": "string"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "deviation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "running",
+        "finished",
+        "aborted"
+      ]
+    }
+  }
+}
